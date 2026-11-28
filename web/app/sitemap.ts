@@ -16,6 +16,7 @@ export default function sitemap() {
     { url: baseUrl + "/tools/youtube-seo-analyzer", lastModified: new Date() },
     { url: baseUrl + "/tools/image-compressor", lastModified: new Date() },
     { url: baseUrl + "/tools/revenue-calculator", lastModified: new Date() },
+    { url: baseUrl + "/tools/sip-wealth-calculator", lastModified: new Date() },
     { url: baseUrl + "/about", lastModified: new Date() },
     { url: baseUrl + "/contact", lastModified: new Date() },
     { url: baseUrl + "/privacy-policy", lastModified: new Date() },
