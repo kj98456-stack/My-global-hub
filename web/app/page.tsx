@@ -63,7 +63,11 @@ export default function HomePage() {
               Merge, split, rotate, and convert PDFs locally in your browser with zero file uploads.
             </p>
           </a>
-        
+                      <Link href="/tools/sip-wealth-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition block">
+                <span className="text-xs font-semibold text-emerald-400 uppercase">Wealth &amp; SIP Simulator</span>
+                <h3 className="text-lg font-bold text-white mt-1">Step-Up SIP, Inflation &amp; SWP Calculator</h3>
+                <p className="text-sm text-slate-400 mt-1">Model annual SIP step-ups, real inflation value, SWP monthly income, and delay cost.</p>
+              </Link>
         </section>
         <section className="space-y-4">
           <h2 className="text-xl font-bold flex items-center gap-2 text-white"><BookOpen className="w-5 h-5 text-emerald-400" /> Latest Articles & Guides</h2>
