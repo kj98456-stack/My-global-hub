@@ -20,7 +20,7 @@ export default function SipWealthCalculatorPage() {
   const [years, setYears] = useState<number>(15);
   const [inflationRate, setInflationRate] = useState<number>(6);
   const [adjustInflation, setAdjustInflation] = useState<boolean>(true);
-  const [swpWithdrawalRate, setSwpWithdrawalRate] = useState<number>(6);
+  const [swpWithdrawalRate] = useState<number>(6);
   const [showAllYears, setShowAllYears] = useState<boolean>(false);
 
   const simulation = useMemo(() => {
@@ -30,7 +30,6 @@ export default function SipWealthCalculatorPage() {
     let balance = lumpsum;
     let totalInvested = lumpsum;
     let flatBalance = lumpsum;
-    let flatInvested = lumpsum;
 
     const yearlyRows: Array<{
       year: number;
@@ -38,7 +37,6 @@ export default function SipWealthCalculatorPage() {
       invested: number;
       wealth: number;
       realWealth: number;
-      gain: number;
     }> = [];
 
     for (let m = 1; m <= totalMonths; m++) {
@@ -49,7 +47,6 @@ export default function SipWealthCalculatorPage() {
       totalInvested += currentSip;
 
       flatBalance = (flatBalance + monthlySip) * (1 + monthlyRate);
-      flatInvested += monthlySip;
 
       if (m % 12 === 0) {
         const yr = m / 12;
@@ -60,12 +57,10 @@ export default function SipWealthCalculatorPage() {
           invested: totalInvested,
           wealth: balance,
           realWealth: balance / inflationFactor,
-          gain: balance - totalInvested,
         });
       }
     }
 
-    // Delay cost: starting 3 years later
     const delayedMonths = Math.max(0, (years - 3) * 12);
     let delayedBalance = lumpsum;
     for (let m = 1; m <= delayedMonths; m++) {
@@ -81,14 +76,12 @@ export default function SipWealthCalculatorPage() {
     const stepUpBonus = balance - flatBalance;
     const costOf3YrDelay = years > 3 ? balance - delayedBalance : 0;
 
-    // Sustainable Monthly SWP Income after maturity
     const monthlySwpFuture = (balance * (swpWithdrawalRate / 100)) / 12;
     const monthlySwpToday = monthlySwpFuture / inflationMultiplier;
 
     return {
       totalInvested,
       futureCorpus: balance,
-      realCorpus,
       displayCorpus,
       totalGain,
       stepUpBonus,
@@ -109,7 +102,8 @@ export default function SipWealthCalculatorPage() {
   ]);
 
   const downloadCsv = () => {
-    const header = "Year,Monthly SIP (INR),Total Invested (INR),Future Value (INR),Today's Purchasing Power (INR)\n";
+    const header =
+      "Year,Monthly SIP (INR),Total Invested (INR),Future Value (INR),Today's Purchasing Power (INR)\n";
     const body = simulation.yearlyRows
       .map(
         (r) =>
@@ -135,7 +129,6 @@ export default function SipWealthCalculatorPage() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100 py-10 px-4">
       <div className="max-w-5xl mx-auto space-y-10">
-        {/* Header */}
         <header className="space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
@@ -149,17 +142,13 @@ export default function SipWealthCalculatorPage() {
             Advanced Step-Up SIP, Inflation &amp; SWP Wealth Simulator
           </h1>
           <p className="text-slate-400 max-w-3xl text-sm md:text-base">
-            Go beyond basic SIP calculators. Model annual salary step-ups, adjust your corpus for
-            real inflation purchasing power, calculate your monthly SWP retirement income, and see
-            the exact cost of delaying your start.
+            Model annual SIP step-ups, adjust your corpus for real inflation purchasing power,
+            calculate monthly SWP retirement income, and see the cost of waiting.
           </p>
         </header>
 
-        {/* Main Calculator Grid */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Controls */}
           <div className="lg:col-span-6 p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
-            {/* Monthly SIP */}
             <div>
               <div className="flex justify-between text-sm mb-1.5">
                 <label className="text-slate-300 font-medium">Monthly SIP Amount</label>
@@ -178,7 +167,6 @@ export default function SipWealthCalculatorPage() {
               />
             </div>
 
-            {/* Initial Lumpsum */}
             <div>
               <div className="flex justify-between text-sm mb-1.5">
                 <label className="text-slate-300 font-medium">Initial Lumpsum (Optional)</label>
@@ -197,7 +185,6 @@ export default function SipWealthCalculatorPage() {
               />
             </div>
 
-            {/* Annual Step Up */}
             <div>
               <div className="flex justify-between text-sm mb-1.5">
                 <label className="text-slate-300 font-medium">Annual SIP Step-Up (%)</label>
@@ -214,7 +201,6 @@ export default function SipWealthCalculatorPage() {
               />
             </div>
 
-            {/* Expected Return */}
             <div>
               <div className="flex justify-between text-sm mb-1.5">
                 <label className="text-slate-300 font-medium">Expected Annual Return (p.a.)</label>
@@ -231,7 +217,6 @@ export default function SipWealthCalculatorPage() {
               />
             </div>
 
-            {/* Time Horizon */}
             <div>
               <div className="flex justify-between text-sm mb-1.5">
                 <label className="text-slate-300 font-medium">Investment Duration</label>
@@ -248,7 +233,6 @@ export default function SipWealthCalculatorPage() {
               />
             </div>
 
-            {/* Inflation Adjustment */}
             <div className="pt-3 border-t border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-medium text-slate-200">
@@ -281,16 +265,14 @@ export default function SipWealthCalculatorPage() {
             </div>
           </div>
 
-          {/* Right Output Dashboard */}
           <div className="lg:col-span-6 space-y-4">
-            {/* Primary Hero Card */}
             <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-500/30 space-y-4">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-emerald-400 font-semibold">
                     {adjustInflation
-                      ? `Real Corpus Value (Today's Purchasing Power)`
-                      : `Total Projected Maturity Corpus`}
+                      ? "Real Corpus Value (Today's Purchasing Power)"
+                      : "Total Projected Maturity Corpus"}
                   </p>
                   <p className="text-3xl md:text-4xl font-extrabold text-white mt-1">
                     {formatINR(simulation.displayCorpus)}
@@ -305,6 +287,7 @@ export default function SipWealthCalculatorPage() {
                   )}
                 </div>
                 <button
+                  type="button"
                   onClick={downloadCsv}
                   className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 border border-slate-700"
                 >
@@ -312,7 +295,6 @@ export default function SipWealthCalculatorPage() {
                 </button>
               </div>
 
-              {/* Visual Progress Split */}
               <div className="space-y-1.5">
                 <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
                   <div
@@ -348,7 +330,6 @@ export default function SipWealthCalculatorPage() {
               </div>
             </div>
 
-            {/* Step-Up Extra Wealth & SWP Monthly Income */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
                 <p className="text-xs font-semibold text-amber-400">STEP-UP ADVANTAGE</p>
@@ -356,8 +337,7 @@ export default function SipWealthCalculatorPage() {
                   +{formatINR(simulation.stepUpBonus)}
                 </p>
                 <p className="text-xs text-slate-400 mt-1">
-                  Extra wealth created vs. keeping your SIP flat at ₹
-                  {monthlySip.toLocaleString("en-IN")}/mo.
+                  Extra wealth vs. a flat ₹{monthlySip.toLocaleString("en-IN")}/mo SIP.
                 </p>
               </div>
 
@@ -372,35 +352,32 @@ export default function SipWealthCalculatorPage() {
                   <span className="text-xs font-normal text-slate-400">/mo</span>
                 </p>
                 <p className="text-xs text-slate-400 mt-1">
-                  Estimated sustainable monthly withdrawal after Year {years}.
+                  Estimated monthly withdrawal after Year {years}.
                 </p>
               </div>
             </div>
 
-            {/* Cost of Delay Warning */}
             {years > 3 && (
-              <div className="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/30 flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold text-rose-400">COST OF WAITING 3 YEARS</p>
-                  <p className="text-sm text-slate-300 mt-0.5">
-                    Delaying this SIP plan by just 3 years shrinks your final corpus by{" "}
-                    <span className="font-bold text-rose-300">
-                      {formatINR(simulation.costOf3YrDelay)}
-                    </span>
-                    .
-                  </p>
-                </div>
+              <div className="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+                <p className="text-xs font-semibold text-rose-400">COST OF WAITING 3 YEARS</p>
+                <p className="text-sm text-slate-300 mt-0.5">
+                  Delaying this SIP plan by 3 years reduces your final corpus by{" "}
+                  <span className="font-bold text-rose-300">
+                    {formatINR(simulation.costOf3YrDelay)}
+                  </span>
+                  .
+                </p>
               </div>
             )}
           </div>
         </section>
 
-        {/* Year-by-Year Growth Schedule */}
         <section className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-white">Year-by-Year Compounding Schedule</h2>
             {simulation.yearlyRows.length > 8 && (
               <button
+                type="button"
                 onClick={() => setShowAllYears(!showAllYears)}
                 className="text-xs font-semibold text-sky-400 hover:underline"
               >
@@ -440,30 +417,27 @@ export default function SipWealthCalculatorPage() {
           </div>
         </section>
 
-        {/* High-Value SEO Guide & FAQ Section */}
         <article className="p-6 md:p-8 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-6 text-slate-300 leading-relaxed">
           <h2 className="text-2xl font-bold text-white">
             How Step-Up SIP, Inflation Adjustment &amp; SWP Work Together
           </h2>
           <p className="text-sm md:text-base">
-            Most standard SIP calculators assume your monthly investment never changes over 15 or 20
-            years and ignore the impact of rising prices. In reality, your income grows every year,
-            and inflation reduces what a future crore will actually buy. Combining an{" "}
+            Most standard SIP calculators assume your monthly investment never changes and ignore the
+            impact of rising prices. Combining an{" "}
             <strong className="text-white">Annual Step-Up SIP</strong> with an{" "}
-            <strong className="text-white">Inflation-Adjusted Real Value</strong> view gives you an
-            accurate roadmap for financial freedom.
+            <strong className="text-white">Inflation-Adjusted Real Value</strong> view gives you a
+            realistic plan for long-term wealth.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-              <h3 className="font-bold text-white text-base mb-1">1. Annual Step-Up Power</h3>
-              <p className="text-xs text-slate-400">
-                Increasing your monthly SIP by just 10% every year as your salary grows can often
-                double your final wealth compared to a flat SIP.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-              <h3 className="font-bold text-white text-base mb-1">2. Inflation Reality Check</h3>
-              <p className="text-xs text-slate-400">
-                At 6% annual inflation, ₹1 Crore after 15 years has the purchasing power of roughly
-               
+          <p className="text-xs text-slate-500 pt-2 border-t border-slate-800">
+            Disclaimer: Projections are for educational planning only and do not constitute
+            SEBI-registered investment advice. Mutual fund investments are subject to market risks.{" "}
+            <Link href="/" className="text-sky-400 hover:underline">
+              Explore more free tools on My Global Hub →
+            </Link>
+          </p>
+        </article>
+      </div>
+    </main>
+  );
+                             }
