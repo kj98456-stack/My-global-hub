@@ -68,7 +68,12 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold text-white mt-1">Step-Up SIP, Inflation &amp; SWP Calculator</h3>
                 <p className="text-sm text-slate-400 mt-1">Model annual SIP step-ups, real inflation value, SWP monthly income, and delay cost.</p>
               </Link>
-                <Link href="/tools/emi-prepayment-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition block">
+                <Link           <Link href="/tools/income-tax-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition block">
+            <span className="text-xs font-semibold text-emerald-400 uppercase">FY 2026–27 Tax Comparator</span>
+            <h3 className="text-lg font-bold text-white mt-1">Income Tax &amp; Take-Home Salary Calculator</h3>
+            <p className="text-sm text-slate-400 mt-1">Compare New vs. Old Tax Regime slabs, deductions, tax saved, and monthly take-home pay.</p>
+          </Link>
+                  href="/tools/emi-prepayment-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition block">
              <span className="text-xs font-semibold text-sky-400 uppercase">Loan &amp; Prepayment Engine</span>
              <h3 className="text-lg font-bold text-white mt-1">Smart Loan EMI &amp; Prepayment Calculator</h3>
              <p className="text-sm text-slate-400 mt-1">Calculate monthly EMI, extra monthly/yearly prepayments, interest saved, and loan years cut.</p>
