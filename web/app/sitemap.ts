@@ -18,6 +18,7 @@ export default function sitemap() {
     { url: baseUrl + "/tools/revenue-calculator", lastModified: new Date() },
     { url: baseUrl + "/tools/sip-wealth-calculator", lastModified: new Date() },
     { url: baseUrl + "/tools/emi-prepayment-calculator", lastModified: new Date() },
+    { url: baseUrl + "/tools/income-tax-calculator", lastModified: new Date() },
     { url: baseUrl + "/about", lastModified: new Date() },
     { url: baseUrl + "/contact", lastModified: new Date() },
     { url: baseUrl + "/privacy-policy", lastModified: new Date() },
