@@ -1,6 +1,6 @@
 ---
 title: "SIP, Inflation & SWP Guide full go through: Building and Drawing Down Wealth Safely with your plan"
-date: "2026:-12-15"
+date: "2026-12-15"
 description: "Understands how annual SIP step-ups (work), real inflation-adjusted returns, and Systematic Withdrawal Plans (SWP) work together when planning long-term wealth and future plans and retirement income for future financial."
 category: "Wealth & Investing"
 ---
