@@ -68,31 +68,13 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold text-white mt-1">Step-Up SIP, Inflation &amp; SWP Calculator</h3>
                 <p className="text-sm text-slate-400 mt-1">Model annual SIP step-ups, real inflation value, SWP monthly income, and delay cost.</p>
               </Link>
-          69 | <p className="text-sm text-slate-400 mt-1">Model ann...
-70 | </Link>
-71 | <Link <Link href="/tools/income-tax-calcula...
-```[span_0](start_span)[span_0](end_span)
-
-There is an extra stray `<Link ` right before `<Link href="/tools/income-tax-calculator"` on line 71, which caused `Error: Expression expected`[span_1](start_span)[span_1](end_span)!
-
-### Exact 30-Second Fix in `web/app/page.tsx`
-
-* Open your **GitHub** tab (`My-global-...`) and navigate to **`web/app/page.tsx`**.
-* Tap the **pencil (Edit)** icon on the top right of `page.tsx`.
-* Scroll down to **line 71**, where it currently reads:
-  ```tsx
-  <Link <Link href="/tools/income-tax-calculator" ...
-  ```[span_2](start_span)[span_2](end_span)
-* Delete the duplicate `<Link ` so line 71 starts cleanly with a single `<Link`:
-  ```tsx
-  <Link href="/tools/income-tax-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition block">
-    
-                <Link           <Link href="/tools/income-tax-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition block">
+              <Link href="/tools/income-tax-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition block">
             <span className="text-xs font-semibold text-emerald-400 uppercase">FY 2026–27 Tax Comparator</span>
             <h3 className="text-lg font-bold text-white mt-1">Income Tax &amp; Take-Home Salary Calculator</h3>
             <p className="text-sm text-slate-400 mt-1">Compare New vs. Old Tax Regime slabs, deductions, tax saved, and monthly take-home pay.</p>
           </Link>
-                  href="/tools/emi-prepayment-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition block">
+                          <Link className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition block" href="/tools/emi-prepayment-calculator">
+          href="/tools/emi-prepayment-calculator" className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition block">
              <span className="text-xs font-semibold text-sky-400 uppercase">Loan &amp; Prepayment Engine</span>
              <h3 className="text-lg font-bold text-white mt-1">Smart Loan EMI &amp; Prepayment Calculator</h3>
              <p className="text-sm text-slate-400 mt-1">Calculate monthly EMI, extra monthly/yearly prepayments, interest saved, and loan years cut.</p>
