@@ -14,8 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://myglobalhubtools.com"),
+  alternates: {
+    canonical: "./",
+  },
   title: "My Global Hub Tools",
-  description: "Online utilities, guides, and digital tools.",
+  description: "Online utilities, guides and digital tools ...",
+  // keep the rest of your existing metadata fields below
 };
 
 export default function RootLayout({
